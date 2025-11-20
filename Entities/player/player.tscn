@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://d3xvdo1f48wwl" path="res://Entities/player/player.gd" id="1_m0gmf"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_qjpfe"]
+[ext_resource type="Script" uid="uid://cljwt22kcxm21" path="res://Entities/player/summon_manager.gd" id="3_q6ntu"]
+[ext_resource type="PackedScene" uid="uid://d2disxs5r6dpo" path="res://Entities/Summons/types/mite/mite.tscn" id="4_y660y"]
+[ext_resource type="PackedScene" uid="uid://dni7ucy7avord" path="res://Entities/Summons/types/mush/mush.tscn" id="5_nqdw5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m0gmf"]
+radius = 59.0
+height = 122.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_m0gmf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_qjpfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_m0gmf")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="SummonManager" type="Node" parent="."]
+script = ExtResource("3_q6ntu")
+summon_scenes = Array[PackedScene]([ExtResource("4_y660y"), ExtResource("5_nqdw5")])

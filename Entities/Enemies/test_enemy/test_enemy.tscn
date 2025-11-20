@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://71rcjrl2pev5"]
+
+[ext_resource type="Script" uid="uid://td2emdh5vvj3" path="res://Entities/Enemies/test_enemy.gd" id="1_ve70s"]
+[ext_resource type="Texture2D" uid="uid://bjf71e1oud132" path="res://Entities/Enemies/test_enemy/testenemy2.png" id="2_j8nb7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1uks"]
+atlas = ExtResource("2_j8nb7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtosh"]
+atlas = ExtResource("2_j8nb7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lk7g4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1uks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtosh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="TestEnemy" type="CharacterBody2D"]
+script = ExtResource("1_ve70s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_lk7g4")
+animation = &"new_animation"
