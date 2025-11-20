@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://d2disxs5r6dpo"]
+
+[ext_resource type="PackedScene" uid="uid://fd4opvcbev4k" path="res://Entities/Summons/base/summon_base.tscn" id="1_ieven"]
+[ext_resource type="Texture2D" uid="uid://bsdhmydwhxxy7" path="res://Entities/Summons/types/mite/goob.png" id="2_c2hwh"]
+[ext_resource type="Script" uid="uid://bkirrj5duorf1" path="res://Entities/Summons/types/mite/mite.gd" id="2_jdew7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdew7"]
+atlas = ExtResource("2_c2hwh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjbrg"]
+atlas = ExtResource("2_c2hwh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gu6d2"]
+atlas = ExtResource("2_c2hwh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsn50"]
+atlas = ExtResource("2_c2hwh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vhsi"]
+atlas = ExtResource("2_c2hwh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_28rsw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdew7")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjbrg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gu6d2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsn50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vhsi")
+}],
+"loop": true,
+"name": &"run",
+"speed": 11.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ieven"]
+radius = 5.0
+height = 10.0
+
+[node name="SummonBase" instance=ExtResource("1_ieven")]
+script = ExtResource("2_jdew7")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_28rsw")
+animation = &"idle"
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CapsuleShape2D_ieven")

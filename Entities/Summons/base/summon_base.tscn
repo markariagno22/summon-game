@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://fd4opvcbev4k"]
+
+[ext_resource type="Script" uid="uid://no3oy1br8h4c" path="res://Entities/Summons/base/summon_base.gd" id="1_cet4s"]
+
+[node name="SummonBase" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_cet4s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
